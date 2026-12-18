@@ -1,0 +1,205 @@
+.cooking-page {
+  min-height: 65vh;
+  padding: clamp(32px, 5vw, 64px) 0;
+}
+
+.cooking-intro {
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto 28px;
+  text-align: center;
+}
+
+.cooking-intro .booking-title {
+  margin-bottom: 12px;
+}
+
+.cooking-intro .booking-subtitle {
+  max-width: 720px;
+  margin: 0 auto 22px;
+  line-height: 1.65;
+}
+
+.service-back-link {
+  display: inline-flex;
+  margin: 0 auto 2px;
+  color: #8b2e00;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.service-back-link:hover {
+  color: #cd730c;
+}
+
+.service-back-link:focus-visible,
+.remove-value-button:focus-visible,
+.text-button:focus-visible {
+  outline: 3px solid #cd730c;
+  outline-offset: 3px;
+}
+
+.cooking-container {
+  width: min(1180px, calc(100% - 40px));
+}
+
+.cooking-container .form-section-title {
+  margin-top: 0;
+}
+
+#previousStep[hidden],
+#nextStep[hidden],
+#submitRequest[hidden] {
+  display: none !important;
+}
+
+.cooking-container .form-group small {
+  margin-top: 5px;
+  color: #62574f;
+  font-size: 0.88rem;
+}
+
+.cooking-container input:focus-visible,
+.cooking-container select:focus-visible,
+.cooking-container textarea:focus-visible {
+  outline: 3px solid rgba(205, 115, 12, 0.35);
+  outline-offset: 1px;
+}
+
+.food-item {
+  position: relative;
+  padding-top: 28px;
+}
+
+.food-item legend {
+  position: absolute;
+  top: 4px;
+  left: 12px;
+}
+
+.food-item > .remove-food-button {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+
+.food-item .form-row {
+  padding-top: 8px;
+}
+
+.multi-value-label {
+  margin-bottom: 6px;
+  color: #333;
+  font-weight: 700;
+}
+
+.multi-value-list {
+  display: grid;
+  gap: 8px;
+}
+
+.multi-value-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.multi-value-row input {
+  min-width: 0;
+  flex: 1;
+}
+
+.remove-value-button {
+  padding: 7px 10px;
+  border: 1px solid #b94a48;
+  border-radius: 6px;
+  background: #fff;
+  color: #9c302f;
+  cursor: pointer;
+  font: inherit;
+}
+
+.conditional-field[hidden] {
+  display: none !important;
+}
+
+.location-choices {
+  padding: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.review-section pre {
+  overflow-wrap: anywhere;
+}
+
+.whatsapp-fallback {
+  display: inline-flex;
+  width: fit-content;
+  margin: 8px 0;
+  padding: 12px 18px;
+  background: #187b45;
+}
+
+.whatsapp-fallback:hover {
+  background: #126338;
+}
+
+#confirmSent[hidden] {
+  display: none !important;
+}
+
+.sent-confirmation-button {
+  display: block;
+  margin: 8px 0;
+}
+
+.booking-status.is-error {
+  color: #9c302f;
+}
+
+@media (max-width: 600px) {
+  .cooking-intro,
+  .cooking-container {
+    width: calc(100% - 24px);
+  }
+
+  .cooking-intro {
+    margin-bottom: 20px;
+  }
+
+  .wizard-progress {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .food-item {
+    padding: 48px 14px 14px;
+  }
+
+  .food-item legend {
+    top: 13px;
+    left: 14px;
+  }
+
+  .food-item > .remove-food-button {
+    top: 8px;
+    right: 8px;
+  }
+
+  .wizard-controls {
+    flex-wrap: wrap;
+  }
+
+  .wizard-controls > button {
+    flex: 1 1 100%;
+  }
+}

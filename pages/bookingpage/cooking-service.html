@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#8b2e00">
+    <meta name="description" content="Book NRI MAMA'S KITCHEN for your event cooking service. Share your menu and event details in five easy steps.">
+    <title>Cooking Service | NRI MAMA'S KITCHEN</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="../../assets/icons/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../assets/icons/favicon/favicon-16x16.png">
+    <link rel="icon" href="../../assets/icons/favicon/favicon.ico">
+    <link rel="manifest" href="../../assets/icons/favicon/site.webmanifest">
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="../../css/responsive.css">
+    <link rel="stylesheet" href="../../css/cooking-service.css">
+    <script src="../../js/cooking-service.js" defer></script>
+  </head>
+  <body>
+    <main class="booking-section cooking-page">
+      <section class="cooking-intro" aria-labelledby="pageTitle">
+        <p class="eyebrow">NRI MAMA'S KITCHEN</p>
+        <h1 class="booking-title" id="pageTitle">Cooking Service</h1>
+        <p class="booking-subtitle">Tell us about your event and the dishes you’d like us to prepare. Your details stay here as you move through the form.</p>
+        <a class="service-back-link" href="../booking.html#serviceHeading">← Choose a Different Service</a>
+      </section>
+
+      <div class="booking-container booking-container-wide cooking-container">
+        <div class="wizard-topline">
+          <strong id="stepTitle">Step 1 of 5: Food Selection</strong>
+          <span id="stepPercent">20% complete</span>
+        </div>
+        <ol class="wizard-progress" aria-label="Cooking request progress">
+          <li><button type="button" class="is-current" aria-current="step" data-step-link="0">1. Food</button></li>
+          <li><button type="button" data-step-link="1">2. Location</button></li>
+          <li><button type="button" data-step-link="2">3. Serving</button></li>
+          <li><button type="button" data-step-link="3">4. Your details</button></li>
+          <li><button type="button" data-step-link="4">5. Review</button></li>
+        </ol>
+
+        <form id="cookingForm" class="booking-form" novalidate>
+          <section class="wizard-step booking-panel" data-step="0" aria-labelledby="foodHeading">
+            <p class="step-kicker">Step 1 — Food Selection</p>
+            <h2 class="form-section-title" id="foodHeading">What would you like us to cook?</h2>
+            <p class="booking-help">Add each dish separately. Ingredients and equipment you plan to provide are optional but help us prepare your request.</p>
+            <div class="dynamic-entry-list" id="foodList"></div>
+            <button type="button" class="secondary-button" id="addFood">+ Add another food item</button>
+            <template id="foodTemplate">
+              <fieldset class="dynamic-food-entry food-item">
+                <legend>Food item</legend>
+                <button type="button" class="remove-food-button" data-remove-food>Remove item</button>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label data-label="foodName">Food name</label>
+                    <input type="text" data-field="name" placeholder="e.g. Jollof Rice" required>
+                  </div>
+                  <div class="form-group">
+                    <label data-label="foodQuantity">Number of Portions</label>
+                    <select data-field="quantity" required>
+                      <option value="">Select portions</option>
+                      <option value="50 Portions">50 Portions</option>
+                      <option value="100 Portions">100 Portions</option>
+                      <option value="200 Portions">200 Portions</option>
+                      <option value="300 Portions">300 Portions</option>
+                      <option value="400 Portions">400 Portions</option>
+                      <option value="500 Portions">500 Portions</option>
+                      <option value="600 Portions">600 Portions</option>
+                      <option value="700 Portions">700 Portions</option>
+                      <option value="800 Portions">800 Portions</option>
+                      <option value="900 Portions">900 Portions</option>
+                      <option value="1000+ Portions">1,000+ Portions</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group multi-value-group" data-list="ingredients">
+                  <span class="multi-value-label">Ingredients I will provide</span>
+                  <div class="multi-value-list">
+                    <div class="multi-value-row">
+                      <label class="visually-hidden">Ingredient</label>
+                      <input type="text" data-value placeholder="e.g. rice, tomatoes, pepper">
+                      <button type="button" class="remove-value-button" aria-label="Remove ingredient" hidden>Remove</button>
+                    </div>
+                  </div>
+                  <button type="button" class="text-button" data-add-value>+ Add an ingredient</button>
+                </div>
+                <div class="form-group multi-value-group" data-list="materials">
+                  <span class="multi-value-label">Materials or equipment I will provide</span>
+                  <div class="multi-value-list">
+                    <div class="multi-value-row">
+                      <label class="visually-hidden">Material or equipment</label>
+                      <input type="text" data-value placeholder="e.g. large pots, gas cooker">
+                      <button type="button" class="remove-value-button" aria-label="Remove material or equipment" hidden>Remove</button>
+                    </div>
+                  </div>
+                  <button type="button" class="text-button" data-add-value>+ Add material or equipment</button>
+                </div>
+                <div class="form-group">
+                  <label data-label="instructions">Additional cooking instructions</label>
+                  <textarea data-field="instructions" rows="3" placeholder="Preferred spice level, dietary requirements, or other instructions"></textarea>
+                </div>
+              </fieldset>
+            </template>
+          </section>
+
+          <section class="wizard-step booking-panel" data-step="1" aria-labelledby="locationHeading" hidden>
+            <p class="step-kicker">Step 2 — Cooking Location</p>
+            <h2 class="form-section-title" id="locationHeading">Where would you like us to cook?</h2>
+            <fieldset class="choice-stack location-choices">
+              <legend class="visually-hidden">Choose a cooking location</legend>
+              <label class="choice-card">
+                <input type="radio" name="locationType" value="event" required>
+                <span><strong>At My Event Location</strong><small>Our team cooks at the venue you provide.</small></span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="locationType" value="kitchen" required>
+                <span><strong>At NRI MAMA'S KITCHEN</strong><small>We prepare the food at our kitchen.</small></span>
+              </label>
+            </fieldset>
+            <div id="eventLocationFields" class="conditional-field" hidden>
+              <h3 class="subsection-title">Event venue details</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="venueAddress">Event venue address</label>
+                  <input id="venueAddress" name="venueAddress" type="text" autocomplete="street-address">
+                </div>
+                <div class="form-group">
+                  <label for="venueCity">City</label>
+                  <input id="venueCity" name="venueCity" type="text" autocomplete="address-level2">
+                </div>
+                <div class="form-group">
+                  <label for="venueState">State</label>
+                  <input id="venueState" name="venueState" type="text" autocomplete="address-level1">
+                </div>
+                <div class="form-group">
+                  <label for="venueLandmark">Direction or nearby landmark</label>
+                  <input id="venueLandmark" name="venueLandmark" type="text">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="locationNotes">Additional location information</label>
+                <textarea id="locationNotes" name="locationNotes" rows="3" placeholder="Gate access, parking, or other directions"></textarea>
+              </div>
+            </div>
+          </section>
+
+          <section class="wizard-step booking-panel" data-step="2" aria-labelledby="servingHeading" hidden>
+            <p class="step-kicker">Step 3 — Food Serving Arrangement</p>
+            <h2 class="form-section-title" id="servingHeading">Would you like us to serve the food at your event?</h2>
+            <fieldset class="choice-stack">
+              <legend class="visually-hidden">Choose a serving arrangement</legend>
+              <label class="choice-card">
+                <input type="radio" name="serving" value="cook-and-serve" required>
+                <span><strong>Yes, NRI MAMA'S KITCHEN should cook and serve the food.</strong><small>We’ll discuss the serving arrangements with you.</small></span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="serving" value="prepare-only" required>
+                <span><strong>No, I will serve the food myself. Just prepare the food.</strong><small>We’ll prepare the dishes without event serving.</small></span>
+              </label>
+            </fieldset>
+          </section>
+
+          <section class="wizard-step booking-panel" data-step="3" aria-labelledby="detailsHeading" hidden>
+            <p class="step-kicker">Step 4 — Customer and Event Details</p>
+            <h2 class="form-section-title" id="detailsHeading">How can we contact you?</h2>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="customerName">Full name</label>
+                <input id="customerName" name="customerName" type="text" autocomplete="name" required>
+              </div>
+              <div class="form-group">
+                <label for="customerPhone">Phone number</label>
+                <input id="customerPhone" name="customerPhone" type="tel" autocomplete="tel" placeholder="e.g. 08012345678" required>
+              </div>
+              <div class="form-group">
+                <label for="customerWhatsApp">WhatsApp number</label>
+                <input id="customerWhatsApp" name="customerWhatsApp" type="tel" autocomplete="tel" placeholder="Leave blank to use your phone number">
+                <small>Enter a different WhatsApp number if needed.</small>
+              </div>
+              <div class="form-group">
+                <label for="customerEmail">Email address</label>
+                <input id="customerEmail" name="customerEmail" type="email" autocomplete="email" required>
+              </div>
+            </div>
+            <h3 class="subsection-title">Event details</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="eventType">Event type</label>
+                <select id="eventType" name="eventType" required>
+                  <option value="">Select an event type</option>
+                  <option>Wedding</option>
+                  <option>Birthday</option>
+                  <option>Traditional Marriage</option>
+                  <option>Burial</option>
+                  <option>Corporate Event</option>
+                  <option>Church Event</option>
+                  <option>Family Gathering</option>
+                  <option>Others</option>
+                </select>
+              </div>
+              <div class="form-group conditional-field" id="otherEventField" hidden>
+                <label for="otherEvent">Please specify your event</label>
+                <input id="otherEvent" name="otherEvent" type="text">
+              </div>
+              <div class="form-group">
+                <label for="eventDate">Event date</label>
+                <input id="eventDate" name="eventDate" type="date" required>
+              </div>
+              <div class="form-group">
+                <label for="eventTime">Cooking or delivery time</label>
+                <input id="eventTime" name="eventTime" type="time" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="eventNotes">Additional event information or special requests</label>
+              <textarea id="eventNotes" name="eventNotes" rows="4" placeholder="Share any other details that will help us plan"></textarea>
+            </div>
+          </section>
+
+          <section class="wizard-step booking-panel" data-step="4" aria-labelledby="reviewHeading" hidden>
+            <p class="step-kicker">Step 5 — Review and Submit</p>
+            <h2 class="form-section-title" id="reviewHeading">Review your cooking request</h2>
+            <p class="booking-help">Check the details below. Use Edit to return to any section before submitting.</p>
+            <div class="review-summary" id="reviewSummary"></div>
+            <p class="email-notice">Submitting opens WhatsApp with your request prepared for NRI MAMA'S KITCHEN. Please review the message and tap Send in WhatsApp to deliver it.</p>
+            <a class="whatsapp-fallback booking-btn" id="whatsappFallback" href="#" target="_blank" rel="noopener noreferrer">Open WhatsApp booking message</a>
+            <button type="button" class="secondary-button sent-confirmation-button" id="confirmSent" hidden>I have sent the request on WhatsApp</button>
+            <p class="booking-status" id="bookingStatus" role="status" aria-live="polite"></p>
+          </section>
+
+          <p class="booking-status is-error" id="formError" role="alert" aria-live="assertive"></p>
+          <div class="wizard-controls">
+            <button type="button" class="secondary-button" id="previousStep" hidden>Previous</button>
+            <button type="button" class="booking-btn wizard-next" id="nextStep">Continue</button>
+            <button type="button" class="booking-btn wizard-next" id="submitRequest" hidden>Submit Cooking Request</button>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-container">
+        <a class="footer-logo" href="../../index.html">
+          <img src="../../assets/images/logo/logo.jpeg" alt="NRI MAMA'S KITCHEN logo" width="1024" height="1024">
+          <span>NRI MAMA'S KITCHEN</span>
+        </a>
+        <section class="footer-contact" aria-labelledby="footerContactHeading">
+          <h2 id="footerContactHeading">Contact</h2>
+          <a href="tel:+2349128713777">+234 912 871 3777</a>
+          <a href="mailto:info@nrimamaskitchen.com">info@nrimamaskitchen.com</a>
+        </section>
+        <section class="footer-hours" aria-labelledby="footerHoursHeading">
+          <h2 id="footerHoursHeading">Opening hours</h2>
+          <p>Monday to Sunday<br>11:00 AM to 8:00 PM</p>
+        </section>
+        <nav class="footer-links" aria-labelledby="footerNavigationHeading">
+          <h2 id="footerNavigationHeading">Quick Navigation</h2>
+          <ul>
+            <li><a href="../../index.html">Home</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../media.html">Media</a></li>
+            <li><a href="../booking.html">Booking</a></li>
+            <li><a href="../booking.html#faq">FAQ</a></li>
+            <li><a href="../policy/privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="../policy/terms-and-conditions.html">Terms and Conditions</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
